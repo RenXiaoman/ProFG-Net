@@ -14,13 +14,12 @@ ProFG-Net is a frequency-guided segmentation network for biomedical images. It e
 - Complementary Multi-Scale Attention Gate (CMSAG) that fuses skip connections at multiple scales;
 - a boundary auxiliary supervision head that encourages accurate organ/lesion boundaries.
 
-The default proposed trainer is `DIYBoundaryAdaptiveCMSAGAuxTrainer`, which uses the adaptive `W_x` block. Two closely related variants are also provided:
+The default proposed trainer is `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer`, which uses a learnable wavelet bank and the adaptive `W_x` block. A closely related variant is also provided:
 
 | Trainer | Description |
 | --- | --- |
-| `DIYBoundaryAdaptiveCMSAGAuxTrainer` | ProFG-Net (default): WFE + CMSAG with adaptive `W_x` + boundary auxiliary supervision |
-| `DIYBoundaryCMSAGAuxTrainer` | Non-adaptive full model: WFE + CMSAG + boundary auxiliary supervision |
-| `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer` | Learnable-wavelet version of ProFG-Net |
+| `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer` | ProFG-Net (default): learnable wavelet bank + CMSAG with adaptive `W_x` + boundary auxiliary supervision |
+| `DIYBoundaryAdaptiveCMSAGAuxTrainer` | Fixed-wavelet variant: WFE + CMSAG with adaptive `W_x` + boundary auxiliary supervision |
 
 ## Model overview
 
@@ -75,10 +74,10 @@ Then train the default ProFG-Net model:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 nnUNetv2_train 141 3d_fullres 0 \
-    -tr DIYBoundaryAdaptiveCMSAGAuxTrainer
+    -tr LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer
 ```
 
-`141` refers to `Dataset141_FullPICAI`. To use a different model variant, change `-tr` to `DIYBoundaryCMSAGAuxTrainer` or `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer`.
+`141` refers to `Dataset141_FullPICAI`. To use the fixed-wavelet variant, change `-tr` to `DIYBoundaryAdaptiveCMSAGAuxTrainer`.
 
 ## 2. Inference
 
@@ -90,7 +89,7 @@ CUDA_VISIBLE_DEVICES=0 nnUNetv2_predict \
     -o /path/to/output \
     -d 141 \
     -c 3d_fullres \
-    -tr DIYBoundaryAdaptiveCMSAGAuxTrainer \
+    -tr LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer \
     -f 0 \
     -chk checkpoint_best.pth
 ```
@@ -119,13 +118,12 @@ ProFG-Net 是一个面向生物医学图像的频域引导分割网络，基于 
 - 互补多尺度注意力门控（CMSAG），融合多尺度跳跃连接；
 - 边界辅助监督头，提升器官或病灶边界精度。
 
-默认提出的训练器为 `DIYBoundaryAdaptiveCMSAGAuxTrainer`，使用自适应 `W_x` 模块。同时提供两个紧密相关的变体：
+默认提出的训练器为 `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer`，使用可学习小波模块和自适应 `W_x` 模块。同时提供一个紧密相关的变体：
 
 | 训练器 | 说明 |
 | --- | --- |
-| `DIYBoundaryAdaptiveCMSAGAuxTrainer` | ProFG-Net（默认）：WFE + 自适应 `W_x` 的 CMSAG + 边界辅助监督 |
-| `DIYBoundaryCMSAGAuxTrainer` | 非自适应完整模型：WFE + CMSAG + 边界辅助监督 |
-| `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer` | ProFG-Net 的可学习小波版本 |
+| `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer` | ProFG-Net（默认）：可学习小波 + 自适应 `W_x` 的 CMSAG + 边界辅助监督 |
+| `DIYBoundaryAdaptiveCMSAGAuxTrainer` | 固定小波变体：WFE + 自适应 `W_x` 的 CMSAG + 边界辅助监督 |
 
 ## 模型概览
 
@@ -180,10 +178,10 @@ nnUNetv2_plan_and_preprocess -d 141 --verify_dataset_integrity
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 nnUNetv2_train 141 3d_fullres 0 \
-    -tr DIYBoundaryAdaptiveCMSAGAuxTrainer
+    -tr LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer
 ```
 
-`141` 对应 `Dataset141_FullPICAI`。如需切换模型变体，将 `-tr` 改为 `DIYBoundaryCMSAGAuxTrainer` 或 `LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer`。
+`141` 对应 `Dataset141_FullPICAI`。如需切换为固定小波变体，将 `-tr` 改为 `DIYBoundaryAdaptiveCMSAGAuxTrainer`。
 
 ## 2. 推理代码
 
@@ -195,7 +193,7 @@ CUDA_VISIBLE_DEVICES=0 nnUNetv2_predict \
     -o /path/to/output \
     -d 141 \
     -c 3d_fullres \
-    -tr DIYBoundaryAdaptiveCMSAGAuxTrainer \
+    -tr LearnableDIYBoundaryAdaptiveCMSAGAuxTrainer \
     -f 0 \
     -chk checkpoint_best.pth
 ```
