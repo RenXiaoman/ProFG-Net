@@ -32,7 +32,7 @@ The default proposed trainer is `DIYBoundaryAdaptiveCMSAGAuxTrainer`, which uses
 
 Download the trained ProFG-Net weights from Google Drive:
 
-[Download weights (Google Drive)](https://drive.google.com/file/d/1gn_wMBvnhCI2cmPIjkn19NTRlhcT3FGs/view?usp=share_link)
+[Download weights (Google Drive)](https://drive.google.com/file/d/1kPlEehiDZNoI1dtpKZkUxqMv56sRymzf/view?usp=drive_link)
 
 ## Requirements
 
@@ -137,7 +137,7 @@ ProFG-Net 是一个面向生物医学图像的频域引导分割网络，基于 
 
 通过 Google Drive 下载已训练好的 ProFG-Net 权重：
 
-[下载权重（Google Drive）](https://drive.google.com/file/d/1gn_wMBvnhCI2cmPIjkn19NTRlhcT3FGs/view?usp=share_link)
+[下载权重（Google Drive）](https://drive.google.com/file/d/1kPlEehiDZNoI1dtpKZkUxqMv56sRymzf/view?usp=drive_link)
 
 ## 环境依赖
 
